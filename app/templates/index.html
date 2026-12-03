@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observability Demo - Task Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Task Manager</h1>
+    <p class="subtitle">Monitored by Prometheus, Alertmanager and Grafana</p>
+
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Enter a task...">
+      <button id="addBtn">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+
+    <h2>Traffic Simulator</h2>
+    <div class="sim-row">
+      <button class="sim" id="slowBtn">Slow request</button>
+      <button class="sim err" id="errBtn">Error request</button>
+      <button class="sim" id="burstBtn">Send 30 requests</button>
+    </div>
+    <p id="status" class="status">Ready</p>
+    <p class="links"><a href="/metrics" target="_blank">/metrics</a> | <a href="/health" target="_blank">/health</a></p>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>

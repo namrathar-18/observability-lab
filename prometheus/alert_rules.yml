@@ -1,0 +1,38 @@
+groups:
+  - name: webapp-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="webapp"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Web application is down"
+          description: "Prometheus cannot scrape the webapp target for more than 15 seconds."
+
+      - alert: HighErrorRate
+        expr: sum(rate(app_http_requests_total{status=~"5.."}[1m])) / sum(rate(app_http_requests_total[1m])) > 0.2
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High HTTP 5xx error rate"
+          description: "More than 20 percent of requests are failing with 5xx errors."
+
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum(rate(app_http_request_duration_seconds_bucket[1m])) by (le)) > 0.5
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High request latency"
+          description: "95th percentile latency is above 0.5 seconds."
+
+      - alert: HighRequestRate
+        expr: sum(rate(app_http_requests_total[1m])) > 5
+        for: 15s
+        labels:
+          severity: info
+        annotations:
+          summary: "High traffic"
+          description: "The application is receiving more than 5 requests per second."
